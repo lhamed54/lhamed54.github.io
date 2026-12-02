@@ -207,7 +207,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </div>
 
-<div class="bar" id="bar"><div class="wrap"><span>Launch price <b>$39</b></span><span>· goes to <b>$59</b> in <b id="countdown">-</b></span></div></div>
 
 <nav>
   <div class="wrap">
@@ -223,7 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <h1 style="margin-top:22px">Type one sentence. <em>Get a finished reel.</em></h1>
       <p class="lede">A Claude Code kit that writes a hook-driven script, voices it, and builds a cinematic animated reel: a talking presenter, word-synced captions, sound effects and 11 scene templates. Then it checks its own pacing and renders a 1080×1920 MP4 ready for Instagram.</p>
       <div class="cta-row">
-        <a class="btn" href="#pricing">Get the kit for $39</a>
+        <a class="btn" href="#pricing">Get the kit for $59</a>
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
       <div class="facts">
@@ -295,9 +294,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="price">
       <div class="left">
-        <p class="eyebrow" id="price-label">Launch price</p>
-        <div class="was" id="was">$59</div>
-        <div class="amount" id="amount">$39<small>USD</small></div>
+        <p class="eyebrow" id="price-label">One-time purchase</p>
+        <div class="amount" id="amount">$59<small>USD</small></div>
         <p style="color:var(--muted);margin-top:14px;max-width:30em">Pay once. Instant download. Use it on as many pages as you want.</p>
         <div class="cta-row"><a class="btn" id="buy" href="#pricing">Get the Faceless Reel Kit</a></div>
         <p class="fine">You'll also need Claude Code (paid Claude plan), a computer that runs Node.js, and an ElevenLabs account for voiceovers.</p>
@@ -344,14 +342,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <footer>
   <div class="wrap">
-    <span>Faceless Reel Kit · by @yourhandle</span>
+    <span>Faceless Reel Kit · by Hamed Latif</span>
     <span>Not affiliated with Anthropic, Instagram or Remotion.</span>
   </div>
 </footer>
 
 <script>
 /* ---- settings: change these ---- */
-const LAUNCH_ENDS = '2026-12-01T08:00:00Z';   // launch price ends here, then the page shows $59
 const CHECKOUT_URL = 'https://buy.stripe.com/cNi3cxaoc3Ac6wU6Ys7ok00'; // LIVE Stripe payment link                       // your Stripe Payment Link (https://buy.stripe.com/...)
 const SUPPORT_EMAIL = 'kit@hamedlatif.co.uk'; // shown to buyers after checkout
 const MY_PAGES = [
@@ -376,23 +373,6 @@ document.getElementById('thanks-close').onclick = () => { history.replaceState(n
 /* ---- checkout links ---- */
 if (CHECKOUT_URL) document.querySelectorAll('a[href="#pricing"]').forEach(a => a.href = CHECKOUT_URL);
 
-/* ---- launch countdown (real deadline; switches to the regular price after it) ---- */
-const end = new Date(LAUNCH_ENDS).getTime();
-function tick(){
-  const ms = end - Date.now();
-  if (ms <= 0){
-    document.getElementById('bar').hidden = true;
-    document.getElementById('was').hidden = true;
-    document.getElementById('price-label').textContent = 'One-time purchase';
-    document.getElementById('amount').innerHTML = '$59<small>USD</small>';
-    document.querySelectorAll('.cta-row .btn').forEach(b => { if (b.textContent.includes('$39')) b.textContent = 'Get the kit for $59'; });
-    return;
-  }
-  const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60, s=Math.floor(ms/1e3)%60;
-  document.getElementById('countdown').textContent = `${d}d ${h}h ${m}m ${s}s`;
-  setTimeout(tick, 1000);
-}
-tick();
 
 /* ---- demo sound toggle (sound needs a tap) ---- */
 const demoV=document.getElementById('demo'), sndB=document.getElementById('sound');
@@ -400,7 +380,7 @@ sndB.addEventListener('click',()=>{const on=demoV.muted; demoV.muted=!on; if(on)
 
 /* ---- pages ---- */
 const pagesEl=document.getElementById('pages');
-MY_PAGES.forEach(p=>{const d=document.createElement('div');d.className='pg';d.style.setProperty('--sw',p.sw);d.innerHTML=`<b>${p.name}</b><span>${p.niche}</span><a>${p.handle}</a>`;pagesEl.appendChild(d)});
+MY_PAGES.forEach(p=>{const d=document.createElement('div');d.className='pg';d.style.setProperty('--sw',p.sw);d.innerHTML=`<b>${p.name}</b><span>${p.niche}</span>`;pagesEl.appendChild(d)});
 
 </script>
 
