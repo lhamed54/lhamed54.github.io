@@ -233,10 +233,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
     <div class="stage">
       <div class="phone">
-        <video id="demo" src="/facelessreelkit/demo-v3.mp4" poster="/facelessreelkit/demo-poster-v3.jpg" autoplay muted loop playsinline aria-label="38-second setup walkthrough, made with the kit"></video>
+        <video id="demo" src="/facelessreelkit/demo-v4.mp4" poster="/facelessreelkit/demo-poster-v4.jpg" autoplay muted loop playsinline aria-label="33-second demo reel, made with the kit"></video>
         <button class="sound" id="sound" type="button" aria-pressed="false">🔊 Tap for sound</button>
       </div>
-      <p class="vidnote">The 38-second setup walkthrough, made with the kit itself.</p>
+      <p class="vidnote">A 33-second demo reel, made with the kit itself.</p>
     </div>
   </div>
 </header>
@@ -309,19 +309,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <li>11 animated scene templates</li>
           <li>A talking presenter who points at everything</li>
           <li>Sound effects, pacing self-check and hook formulas</li>
+          <li>100 copy-paste reel prompts</li>
           <li>The Faceless Reel Playbook (PDF)</li>
         </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="proof" style="padding-top:0">
-  <div class="wrap">
-    <p class="eyebrow">Built in public</p>
-    <h2 style="margin-top:12px">I'm running 10 pages with this kit</h2>
-    <p style="color:var(--muted);margin-top:14px;max-width:40em">Every reel on these pages is made with exactly what you're buying. Follow along and see what works.</p>
-    <div class="pages" id="pages"></div>
   </div>
 </section>
 
@@ -349,20 +341,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 /* ---- settings: change these ---- */
-const CHECKOUT_URL = 'https://buy.stripe.com/cNi3cxaoc3Ac6wU6Ys7ok00'; // LIVE Stripe payment link                       // your Stripe Payment Link (https://buy.stripe.com/...)
+const CHECKOUT_URL = 'https://buy.stripe.com/5kQ6oJdAo9YA3kI6Ys7ok03'; // LIVE Stripe payment link ($59)
 const SUPPORT_EMAIL = 'kit@hamedlatif.co.uk'; // shown to buyers after checkout
-const MY_PAGES = [
- {name:"Byte Brief",niche:"Tech news",sw:"#1FC8E8",handle:"@yourhandle"},
- {name:"60 Second History",niche:"History",sw:"#B8453A",handle:"@yourhandle"},
- {name:"What If Lab",niche:"What if",sw:"#F2A93B",handle:"@yourhandle"},
- {name:"Daily Whiskers",niche:"Cats",sw:"#F08A3C",handle:"@yourhandle"},
- {name:"Cosmic Scale",niche:"Space",sw:"#D9C27A",handle:"@yourhandle"},
- {name:"Inside Machines",niche:"How things work",sw:"#FF7A2E",handle:"@yourhandle"},
- {name:"Body Inside",niche:"Human body",sw:"#E8547A",handle:"@yourhandle"},
- {name:"Abyss Files",niche:"Deep sea",sw:"#2BD6B0",handle:"@yourhandle"},
- {name:"Myth in Motion",niche:"Mythology",sw:"#D9733A",handle:"@yourhandle"},
- {name:"Money Mechanics",niche:"Personal finance",sw:"#1E9E5A",handle:"@yourhandle"},
-];
 
 /* ---- after checkout: Stripe sends buyers back to this page with #thanks ---- */
 document.getElementById('support-email').textContent = SUPPORT_EMAIL;
@@ -377,10 +357,6 @@ if (CHECKOUT_URL) document.querySelectorAll('a[href="#pricing"]').forEach(a => a
 /* ---- demo sound toggle (sound needs a tap) ---- */
 const demoV=document.getElementById('demo'), sndB=document.getElementById('sound');
 sndB.addEventListener('click',()=>{const on=demoV.muted; demoV.muted=!on; if(on){demoV.currentTime=0; demoV.play().catch(()=>{});} sndB.textContent=on?'🔇 Mute':'🔊 Tap for sound'; sndB.setAttribute('aria-pressed',String(on));});
-
-/* ---- pages ---- */
-const pagesEl=document.getElementById('pages');
-MY_PAGES.forEach(p=>{const d=document.createElement('div');d.className='pg';d.style.setProperty('--sw',p.sw);d.innerHTML=`<b>${p.name}</b><span>${p.niche}</span>`;pagesEl.appendChild(d)});
 
 </script>
 
